@@ -85,3 +85,10 @@ def find_all_dates(text):
         for year, month in found
         if 2019 <= year <= 2040
     )
+def find_expiry_date(text):
+    match = EXP_PATTERN.search(text)
+
+    if match:
+        return match.group(1)
+
+    return None
